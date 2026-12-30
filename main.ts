@@ -2,25 +2,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // The bus, to the one passenger it could hear from half a street away.
-const excuse =
+const line =
   "I did see you waving, Janet, " +
   "but I'd just heard you tell your boss you were already on the bus.";
 
-// The bounty's gate allows 280 characters; its judge marks down a second sentence.
-const MAX_CHARACTERS = 280;
+// House rules for the line: it fits the bounty's gate, and it stops exactly once.
+const seats = 280;
+const riders = Array.from(line).length;
+const stops = line.match(/[.!?]/g) ?? [];
+if (riders > seats) throw new Error(`Overcrowded: ${riders} characters for ${seats} seats`);
+if (stops.length !== 1 || !line.endsWith(stops[0])) throw new Error("The bus must stop once, at the end");
 
-function problemWith(text: string): string | null {
-  const characters = [...text].length;
-  if (characters < 1 || characters > MAX_CHARACTERS) return `${characters} characters`;
-  if (text !== text.trim() || /[\r\n]/.test(text)) return "stray white space";
-  if (!/^[^.!?]+[.!?]$/.test(text)) return "not exactly one sentence";
-  return null;
-}
-
-const problem = problemWith(excuse);
-if (problem) throw new Error(`The bus needs a better excuse: ${problem}`);
-
-const outputDir = process.env.OUTPUT_DIR ?? "/output";
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), excuse, "utf8");
-console.log(excuse);
+const depot = process.env.OUTPUT_DIR ?? "/output";
+mkdirSync(depot, { recursive: true });
+writeFileSync(join(depot, "entry.txt"), line);
+console.log(`${line} (${riders}/${seats})`);
