@@ -1,10 +1,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The bus, to the one passenger it could hear from half a street away.
+// The bus has not forgotten Tuesday, and neither has its driver.
 const line =
-  "I did see you waving, Janet, " +
-  "but I'd just heard you tell your boss you were already on the bus.";
+  "My driver asked you out on Tuesday and you said you'd rather walk, " +
+  "so when I saw you waving, I let you.";
 
 // House rules for the line: it fits the bounty's gate, and it stops exactly once.
 const seats = 280;
